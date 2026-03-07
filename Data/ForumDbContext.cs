@@ -28,6 +28,7 @@ public class ForumDbContext : DbContext
             e.HasKey(x => x.Id);
             e.Property(x => x.Title).IsRequired().HasMaxLength(200);
             e.Property(x => x.Description).IsRequired().HasMaxLength(2000);
+            e.HasIndex(x => x.Title).IsUnique();
 
             e.HasOne<User>()
                 .WithMany()

@@ -83,10 +83,14 @@ public class CommentService
             .OrderBy(c => c.CreatedAt)
             .ToListAsync();
 
-        // специальный ключ для корневых комментариев
+        var userIds = comments.Select(c => c.CreatedBy).Distinct().ToList();
+
+        var userNames = await _db.Users.AsNoTracking()
+            .Where(u => userIds.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => u.Name);
+
         var rootKey = Guid.Empty;
 
-        // parentKey -> children list
         var lookup = comments
             .GroupBy(c => c.ParentCommentId ?? rootKey)
             .ToDictionary(g => g.Key, g => g.ToList());
@@ -96,11 +100,14 @@ public class CommentService
             var children = lookup.TryGetValue(c.Id, out var list) ? list : new List<Comment>();
             var childDtos = children.Select(Map).ToList();
 
+            var authorName = userNames.TryGetValue(c.CreatedBy, out var n) ? n : "Unknown";
+
             return new CommentTreeDto(
                 Id: c.Id,
                 TopicId: c.TopicId,
                 ParentCommentId: c.ParentCommentId,
                 CreatedBy: c.CreatedBy,
+                CreatedByName: authorName,
                 Content: c.Content,
                 CreatedAt: c.CreatedAt,
                 UpdatedAt: c.UpdatedAt,

@@ -33,7 +33,7 @@ public class TopicsController : ControllerBase
 
     [Authorize]
     [HttpPost]
-    public async Task<IActionResult> Create(CreateTopicRequest req)
+    public async Task<IActionResult> Create([FromBody] CreateTopicRequest req)
     {
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var topic = await _topics.Create(userId, req);
@@ -49,7 +49,7 @@ public class TopicsController : ControllerBase
 
     [Authorize]
     [HttpPost("{topicId:guid}/comments")]
-    public async Task<IActionResult> AddComment(Guid topicId, CreateCommentRequest req)
+    public async Task<IActionResult> AddComment(Guid topicId, [FromBody] CreateCommentRequest req)
     {
             var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var cmt = await _comments.Create(userId, topicId, req);

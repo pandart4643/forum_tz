@@ -85,6 +85,9 @@ namespace ForumApi.Migrations
 
                     b.HasIndex("CreatedBy");
 
+                    b.HasIndex("Title")
+                        .IsUnique();
+
                     b.ToTable("Topics");
                 });
 

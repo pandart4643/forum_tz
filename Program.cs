@@ -9,7 +9,11 @@ using ForumApi.Middlewares;
 var builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o =>
+    {
+        o.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -20,10 +24,23 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<TopicService>();
 builder.Services.AddScoped<CommentService>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("react", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials();
+    });
+});
+
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(opt =>
     {
         opt.Cookie.Name = "forum_auth";
+        opt.Cookie.SameSite = SameSiteMode.None;
+        opt.Cookie.SecurePolicy = CookieSecurePolicy.Always;
         opt.SlidingExpiration = true;
         opt.ExpireTimeSpan = TimeSpan.FromDays(7);
 
@@ -46,6 +63,7 @@ app.UseSwaggerUI();
 
 app.UseMiddleware<ExceptionMiddleware>();
 
+app.UseCors("react");
 app.UseAuthentication();
 app.UseAuthorization();
 

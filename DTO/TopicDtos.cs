@@ -7,6 +7,7 @@ public record TopicListItemDto(
     string Title,
     string Description,
     Guid CreatedBy,
+    string CreatedByName,
     DateTime CreatedAt
 );
 

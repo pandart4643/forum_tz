@@ -15,14 +15,14 @@ public class AuthController : ControllerBase
     public AuthController(AuthService auth) => _auth = auth;
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register(RegisterRequest req)
+    public async Task<IActionResult> Register([FromBody] RegisterRequest req)
     {
             var user = await _auth.Register(req.Email, req.Password, req.Name);
             return Ok(new { user.Id, user.Email, user.Name, Role = user.Role.ToString() });
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login(LoginRequest req)
+    public async Task<IActionResult> Login([FromBody] LoginRequest req)
     {
             var user = await _auth.ValidateCredentials(req.Email, req.Password);
 

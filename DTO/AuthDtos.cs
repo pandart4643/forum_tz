@@ -1,5 +1,16 @@
 ﻿namespace ForumApi.DTO;
 
-public record RegisterRequest(string Email, string Password, string Name);
-public record LoginRequest(string Email, string Password);
+public class RegisterRequest
+{
+    public string Email { get; set; } = "";
+    public string Password { get; set; } = "";
+    public string Name { get; set; } = "";
+}
+
+public class LoginRequest
+{
+    public string Email { get; set; } = "";
+    public string Password { get; set; } = "";
+}
+
 public record MeResponse(string Id, string Email, string Name, string Role);
