@@ -1,56 +1,56 @@
-# Forum — ASP.NET Core Web API + React (Vite)
+# Forum вЂ” ASP.NET Core Web API + React (Vite)
 
-Тестовое задание: форум с темами и древовидными комментариями, авторизацией и ролевой моделью (Admin/User).
+РўРµСЃС‚РѕРІРѕРµ Р·Р°РґР°РЅРёРµ: С„РѕСЂСѓРј СЃ С‚РµРјР°РјРё Рё РґСЂРµРІРѕРІРёРґРЅС‹РјРё РєРѕРјРјРµРЅС‚Р°СЂРёСЏРјРё, Р°РІС‚РѕСЂРёР·Р°С†РёРµР№ Рё СЂРѕР»РµРІРѕР№ РјРѕРґРµР»СЊСЋ (Admin/User).
 
-## Стек
+## РЎС‚РµРє
 - Backend: ASP.NET Core Web API (.NET 6+)
 - ORM: Entity Framework Core
 - DB: PostgreSQL
 - Auth: Cookie Authentication
 - Frontend: React (Vite), JavaScript
 
-## Архитектура (слои)
-Backend (один проект, разделение по слоям папками):
-- `Entities/` — доменные модели (User, Topic, Comment)
-- `Data/` — DbContext и конфигурация EF (ForumDbContext), сидер Admin
-- `Services/` — бизнес-логика (AuthService, TopicService, CommentService)
-- `DTO/` — запросы/ответы
-- `Controllers/` — API-контроллеры
-- `Middlewares/` — обработка ошибок (ExceptionMiddleware)
+## РђСЂС…РёС‚РµРєС‚СѓСЂР° (СЃР»РѕРё)
+Backend (РѕРґРёРЅ РїСЂРѕРµРєС‚, СЂР°Р·РґРµР»РµРЅРёРµ РїРѕ СЃР»РѕСЏРј РїР°РїРєР°РјРё):
+- `Entities/` вЂ” РґРѕРјРµРЅРЅС‹Рµ РјРѕРґРµР»Рё (User, Topic, Comment)
+- `Data/` вЂ” DbContext Рё РєРѕРЅС„РёРіСѓСЂР°С†РёСЏ EF (ForumDbContext), СЃРёРґРµСЂ Admin
+- `Services/` вЂ” Р±РёР·РЅРµСЃ-Р»РѕРіРёРєР° (AuthService, TopicService, CommentService)
+- `DTO/` вЂ” Р·Р°РїСЂРѕСЃС‹/РѕС‚РІРµС‚С‹
+- `Controllers/` вЂ” API-РєРѕРЅС‚СЂРѕР»Р»РµСЂС‹
+- `Middlewares/` вЂ” РѕР±СЂР°Р±РѕС‚РєР° РѕС€РёР±РѕРє (ExceptionMiddleware)
 
 Frontend:
-- `frontend/forum-ui/src/pages/` — страницы (Topics, Topic, Login, Register)
-- `frontend/forum-ui/src/ui/` — компоненты (дерево комментариев)
-- `frontend/forum-ui/src/api.js` — клиент для API
+- `frontend/forum-ui/src/pages/` вЂ” СЃС‚СЂР°РЅРёС†С‹ (Topics, Topic, Login, Register)
+- `frontend/forum-ui/src/ui/` вЂ” РєРѕРјРїРѕРЅРµРЅС‚С‹ (РґРµСЂРµРІРѕ РєРѕРјРјРµРЅС‚Р°СЂРёРµРІ)
+- `frontend/forum-ui/src/api.js` вЂ” РєР»РёРµРЅС‚ РґР»СЏ API
 
-## Реализовано по ТЗ
-### Регистрация/логин
-- Регистрация (email/пароль/имя)
-- Логин по email/паролю
-- Пароль хранится как bcrypt-хэш
-- Cookie-сессия сохраняется между перезагрузками
+## Р РµР°Р»РёР·РѕРІР°РЅРѕ РїРѕ РўР—
+### Р РµРіРёСЃС‚СЂР°С†РёСЏ/Р»РѕРіРёРЅ
+- Р РµРіРёСЃС‚СЂР°С†РёСЏ (email/РїР°СЂРѕР»СЊ/РёРјСЏ)
+- Р›РѕРіРёРЅ РїРѕ email/РїР°СЂРѕР»СЋ
+- РџР°СЂРѕР»СЊ С…СЂР°РЅРёС‚СЃСЏ РєР°Рє bcrypt-С…СЌС€
+- Cookie-СЃРµСЃСЃРёСЏ СЃРѕС…СЂР°РЅСЏРµС‚СЃСЏ РјРµР¶РґСѓ РїРµСЂРµР·Р°РіСЂСѓР·РєР°РјРё
 
-### Роли
-- Admin: может редактировать/удалять любые комментарии
-- User: читает любые, редактирует/удаляет только свои
+### Р РѕР»Рё
+- Admin: РјРѕР¶РµС‚ СЂРµРґР°РєС‚РёСЂРѕРІР°С‚СЊ/СѓРґР°Р»СЏС‚СЊ Р»СЋР±С‹Рµ РєРѕРјРјРµРЅС‚Р°СЂРёРё
+- User: С‡РёС‚Р°РµС‚ Р»СЋР±С‹Рµ, СЂРµРґР°РєС‚РёСЂСѓРµС‚/СѓРґР°Р»СЏРµС‚ С‚РѕР»СЊРєРѕ СЃРІРѕРё
 
-### Темы
-- Пагинация списка тем
-- Создание темы (только авторизованный пользователь)
-- Запрет дублей по Title (проверка + unique index)
+### РўРµРјС‹
+- РџР°РіРёРЅР°С†РёСЏ СЃРїРёСЃРєР° С‚РµРј
+- РЎРѕР·РґР°РЅРёРµ С‚РµРјС‹ (С‚РѕР»СЊРєРѕ Р°РІС‚РѕСЂРёР·РѕРІР°РЅРЅС‹Р№ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ)
+- Р—Р°РїСЂРµС‚ РґСѓР±Р»РµР№ РїРѕ Title (РїСЂРѕРІРµСЂРєР° + unique index)
 
-### Комментарии
-- Дерево комментариев (неограниченная вложенность)
-- Reply на комментарий
-- Сворачивание/разворачивание веток
-- Счётчик прямых ответов
-- Редактирование с отметкой “edited”
-- Отображение автора темы/комментариев по имени
+### РљРѕРјРјРµРЅС‚Р°СЂРёРё
+- Р”РµСЂРµРІРѕ РєРѕРјРјРµРЅС‚Р°СЂРёРµРІ (РЅРµРѕРіСЂР°РЅРёС‡РµРЅРЅР°СЏ РІР»РѕР¶РµРЅРЅРѕСЃС‚СЊ)
+- Reply РЅР° РєРѕРјРјРµРЅС‚Р°СЂРёР№
+- РЎРІРѕСЂР°С‡РёРІР°РЅРёРµ/СЂР°Р·РІРѕСЂР°С‡РёРІР°РЅРёРµ РІРµС‚РѕРє
+- РЎС‡С‘С‚С‡РёРє РїСЂСЏРјС‹С… РѕС‚РІРµС‚РѕРІ
+- Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ СЃ РѕС‚РјРµС‚РєРѕР№ вЂњeditedвЂќ
+- РћС‚РѕР±СЂР°Р¶РµРЅРёРµ Р°РІС‚РѕСЂР° С‚РµРјС‹/РєРѕРјРјРµРЅС‚Р°СЂРёРµРІ РїРѕ РёРјРµРЅРё
 
-## Запуск проекта локально
+## Р—Р°РїСѓСЃРє РїСЂРѕРµРєС‚Р° Р»РѕРєР°Р»СЊРЅРѕ
 
-### Требования
-- .NET SDK 8/9 (или 6+)
+### РўСЂРµР±РѕРІР°РЅРёСЏ
+- .NET SDK 8/9 (РёР»Рё 6+)
 - PostgreSQL
 - Node.js 18+
 
@@ -58,13 +58,13 @@ Frontend:
 
 ## Backend
 
-### 1) Создать БД
-Создайте БД в PostgreSQL, например `forum_db`.
+### 1) РЎРѕР·РґР°С‚СЊ Р‘Р”
+РЎРѕР·РґР°Р№С‚Рµ Р‘Р” РІ PostgreSQL, РЅР°РїСЂРёРјРµСЂ `forum_db`.
 
-### 2) Настроить строку подключения
-Файл: `appsettings.json`
+### 2) РќР°СЃС‚СЂРѕРёС‚СЊ СЃС‚СЂРѕРєСѓ РїРѕРґРєР»СЋС‡РµРЅРёСЏ
+Р¤Р°Р№Р»: `appsettings.json`
 
-Пример:
+РџСЂРёРјРµСЂ:
 ```json
 {
   "ConnectionStrings": {
@@ -75,35 +75,35 @@ Frontend:
 
 
 
- ### 3) Применить миграции
-В Visual Studio - Package Manager Console:
+ ### 3) РџСЂРёРјРµРЅРёС‚СЊ РјРёРіСЂР°С†РёРё
+Р’ Visual Studio - Package Manager Console:
 Update-Database -Context ForumDbContext
-Или CLI (в папке с .csproj):
+РР»Рё CLI (РІ РїР°РїРєРµ СЃ .csproj):
 dotnet ef database update --context ForumDbContext
-### 4) Запустить backend
+### 4) Р—Р°РїСѓСЃС‚РёС‚СЊ backend
 Visual Studio: F5
-или CLI:
+РёР»Рё CLI:
 dotnet run
 Swagger:
 https://localhost:7185/swagger
 ## Frontend
-### 1) Установить зависимости
+### 1) РЈСЃС‚Р°РЅРѕРІРёС‚СЊ Р·Р°РІРёСЃРёРјРѕСЃС‚Рё
 cd frontend/forum-ui
 npm install
-### 2) Настроить API URL
-Создайте .env (локально) по примеру:
+### 2) РќР°СЃС‚СЂРѕРёС‚СЊ API URL
+РЎРѕР·РґР°Р№С‚Рµ .env (Р»РѕРєР°Р»СЊРЅРѕ) РїРѕ РїСЂРёРјРµСЂСѓ:
 frontend/forum-ui/.env.example
 VITE_API_BASE=https://localhost:7185
-### 3) Запуск
+### 3) Р—Р°РїСѓСЃРє
 npm run dev
 ## Frontend:
 http://localhost:3000
-Примеры запросов (curl)
+РџСЂРёРјРµСЂС‹ Р·Р°РїСЂРѕСЃРѕРІ (curl)
 Register
 curl -X POST "https://localhost:7185/api/auth/register" \
   -H "Content-Type: application/json" \
   -d "{\"Email\":\"user@mail.com\",\"Password\":\"user123\",\"Name\":\"User\"}"
-Login (с cookie)
+Login (СЃ cookie)
 curl -X POST "https://localhost:7185/api/auth/login" \
   -H "Content-Type: application/json" \
   -c cookies.txt \
@@ -132,5 +132,5 @@ curl -X PUT "https://localhost:7185/api/comments/<COMMENT_ID>" \
 Delete comment
 curl -X DELETE "https://localhost:7185/api/comments/<COMMENT_ID>" -b cookies.txt
 
-## Примечания
-.env не коммитится, вместо него есть .env.example
+## РџСЂРёРјРµС‡Р°РЅРёСЏ
+.env РЅРµ РєРѕРјРјРёС‚РёС‚СЃСЏ, РІРјРµСЃС‚Рѕ РЅРµРіРѕ РµСЃС‚СЊ .env.example
